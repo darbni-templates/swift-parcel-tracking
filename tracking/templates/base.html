@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Swift Parcel{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <a class="logo" href="/">Swift Parcel</a>
+    <nav>
+      <a href="/">Track</a>
+      <a href="/faq">FAQ</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <a href="/faqs">Questions</a> · <a href="/contact-us">Contact us</a>
+    <p>Swift Parcel W.L.L., Sitra, Kingdom of Bahrain</p>
+  </footer>
+</body>
+</html>

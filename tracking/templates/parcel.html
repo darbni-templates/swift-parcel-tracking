@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Parcel {{ parcel.tracking_no }}{% endblock %}
+{% block content %}
+<h1>Parcel {{ parcel.tracking_no }}</h1>
+<p>From {{ parcel.shop }} to {{ parcel.recipient }}</p>
+<p class="status">Status: {{ label }}</p>
+{% if parcel.status == "out_for_delivery" %}
+<p>Your parcel is out for delivery today with {{ driver }}.</p>
+{% endif %}
+{% if delivered %}
+<p>Delivered: {{ delivered }}</p>
+{% else %}
+<p>Delivery day: {{ parcel.delivery_date }}</p>
+{% endif %}
+
+<h2>Updates</h2>
+<table>
+  <tr><th>When (Bahrain time)</th><th>What</th><th>Where</th><th>Note</th></tr>
+  {% for update in updates %}
+  <tr><td>{{ update.at }}</td><td>{{ update.label }}</td><td>{{ update.hub }}</td><td>{{ update.note }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

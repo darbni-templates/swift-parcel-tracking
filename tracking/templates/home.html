@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Track your parcel</h1>
+<p>Type the tracking number from your shop's email or text message.</p>
+<form action="/search" method="get">
+  <label for="no">Tracking number</label>
+  <input id="no" name="no" placeholder="SP100003" required>
+  <button type="submit">Track</button>
+</form>
+{% endblock %}
